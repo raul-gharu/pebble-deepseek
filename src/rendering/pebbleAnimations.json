@@ -1,0 +1,70 @@
+{
+  "frameW": 48,
+  "frameH": 48,
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4
+    },
+    "idle_impatient": {
+      "row": 1,
+      "frames": 6
+    },
+    "walk": {
+      "row": 2,
+      "frames": 8
+    },
+    "run": {
+      "row": 3,
+      "frames": 8
+    },
+    "sprint": {
+      "row": 4,
+      "frames": 8
+    },
+    "slide": {
+      "row": 5,
+      "frames": 6
+    },
+    "skid": {
+      "row": 6,
+      "frames": 6
+    },
+    "jump": {
+      "row": 7,
+      "frames": 4
+    },
+    "fall": {
+      "row": 8,
+      "frames": 4
+    },
+    "land": {
+      "row": 9,
+      "frames": 4
+    },
+    "dive": {
+      "row": 10,
+      "frames": 6
+    },
+    "swim": {
+      "row": 11,
+      "frames": 8
+    },
+    "swim_fast": {
+      "row": 12,
+      "frames": 6
+    },
+    "hurt": {
+      "row": 13,
+      "frames": 4
+    },
+    "victory": {
+      "row": 14,
+      "frames": 8
+    },
+    "defeat": {
+      "row": 15,
+      "frames": 8
+    }
+  }
+}

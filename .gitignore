@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+evidence/tmp/
+*.log
+.DS_Store
+
+# local Project Files checkout (not part of this game repository)
+/projects/

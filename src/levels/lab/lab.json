@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "id": "lab",
+  "title": "Physics Lab",
+  "music": "frostfall",
+  "contentVersion": "lab-1",
+  "bounds": {
+    "minX": -80,
+    "minY": -420,
+    "maxX": 2680,
+    "maxY": 300,
+    "deathY": 340
+  },
+  "spawn": {
+    "x": 40,
+    "y": 0,
+    "facing": 1
+  },
+  "chains": [
+    {
+      "id": "lab_flat",
+      "material": "snow",
+      "route": "lab",
+      "start": [0, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "line": [360, 0]
+        }
+      ],
+      "section": 1
+    },
+    {
+      "id": "lab_ramp",
+      "material": "snow",
+      "route": "lab",
+      "start": [360, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "arc": {
+            "r": 400,
+            "sweep": -0.145
+          }
+        },
+        {
+          "line": [520, -58.5]
+        }
+      ],
+      "section": 1
+    },
+    {
+      "id": "lab_plateau",
+      "material": "snow",
+      "route": "lab",
+      "start": [520, -58.5],
+      "heading": [0.883091, -0.469202],
+      "segments": [
+        {
+          "line": [600, -58.5]
+        },
+        {
+          "line": [700, 0]
+        }
+      ],
+      "section": 1
+    },
+    {
+      "id": "lab_ice1",
+      "material": "ice",
+      "route": "lab",
+      "start": [700, 0],
+      "heading": [0.863152, 0.504944],
+      "segments": [
+        {
+          "line": [900, 0]
+        }
+      ],
+      "section": 1,
+      "next": ["lab_half"]
+    },
+    {
+      "id": "lab_half",
+      "material": "snow",
+      "route": "lab",
+      "start": [900, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "arc": {
+            "r": 160,
+            "sweep": 0.3490658503988659
+          }
+        },
+        {
+          "line": [1067.486, 50.692]
+        },
+        {
+          "arc": {
+            "r": 100,
+            "sweep": -0.6981317007977318
+          }
+        },
+        {
+          "line": [1248.653, 9.649]
+        },
+        {
+          "arc": {
+            "r": 160,
+            "sweep": 0.3490658503988659
+          }
+        }
+      ],
+      "section": 1,
+      "next": ["lab_post"],
+      "prev": ["lab_ice1"],
+      "tags": ["halfpipe"]
+    },
+    {
+      "id": "lab_post",
+      "material": "snow",
+      "route": "lab",
+      "start": [1303.377, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "line": [1400, 0]
+        },
+        {
+          "line": [1470, -60]
+        },
+        {
+          "line": [1500, -60]
+        }
+      ],
+      "section": 2
+    },
+    {
+      "id": "lab_pool_bed",
+      "material": "rock",
+      "route": "lab",
+      "start": [1500, 240],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "line": [1920, 240]
+        }
+      ],
+      "section": 2
+    },
+    {
+      "id": "lab_bank",
+      "material": "snow",
+      "route": "lab",
+      "start": [1920, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "line": [2220, 0]
+        }
+      ],
+      "section": 2,
+      "next": ["lab_ice2"]
+    },
+    {
+      "id": "lab_ice2",
+      "material": "ice",
+      "route": "lab",
+      "start": [2220, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "line": [2360, 0]
+        }
+      ],
+      "section": 3,
+      "next": ["lab_loop"]
+    },
+    {
+      "id": "lab_loop",
+      "material": "ice",
+      "route": "lab",
+      "start": [2360, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "arc": {
+            "r": 40,
+            "sweep": -6.283185307179586
+          }
+        }
+      ],
+      "section": 3,
+      "closed": true,
+      "next": ["lab_after_loop"],
+      "prev": ["lab_ice2"],
+      "tags": ["loop"]
+    },
+    {
+      "id": "lab_after_loop",
+      "material": "snow",
+      "route": "lab",
+      "start": [2360, 0],
+      "heading": [1, 0],
+      "segments": [
+        {
+          "line": [2540, 0]
+        }
+      ],
+      "section": 3,
+      "next": []
+    }
+  ],
+  "solids": [
+    {
+      "id": "lab_bank_wall",
+      "points": [
+        [1920, 6],
+        [1950, 6],
+        [1950, 260],
+        [1920, 260]
+      ],
+      "material": "rock",
+      "tags": ["pool-wall"]
+    },
+    {
+      "id": "lab_end_wall",
+      "points": [
+        [2540, -80],
+        [2560, -80],
+        [2560, 140],
+        [2540, 140]
+      ],
+      "material": "rock"
+    }
+  ],
+  "water": [
+    {
+      "id": "lab_pool",
+      "x": 1500,
+      "y": 16,
+      "w": 420,
+      "h": 244,
+      "tags": ["pool"]
+    }
+  ],
+  "gems": [
+    {
+      "id": "lg001",
+      "x": 40,
+      "y": -16
+    },
+    {
+      "id": "lg002",
+      "x": 68,
+      "y": -16
+    },
+    {
+      "id": "lg003",
+      "x": 96,
+      "y": -16
+    },
+    {
+      "id": "lg004",
+      "x": 124,
+      "y": -16
+    },
+    {
+      "id": "lg005",
+      "x": 152,
+      "y": -16
+    },
+    {
+      "id": "lg006",
+      "x": 180,
+      "y": -16
+    },
+    {
+      "id": "lg007",
+      "x": 208,
+      "y": -16
+    },
+    {
+      "id": "lg008",
+      "x": 236,
+      "y": -16
+    },
+    {
+      "id": "lg009",
+      "x": 264,
+      "y": -16
+    },
+    {
+      "id": "lg010",
+      "x": 292,
+      "y": -16
+    },
+    {
+      "id": "lg011",
+      "x": 320,
+      "y": -16
+    },
+    {
+      "id": "lg012",
+      "x": 348,
+      "y": -16
+    },
+    {
+      "id": "lg013",
+      "x": 455,
+      "y": -74
+    },
+    {
+      "id": "lg014",
+      "x": 481,
+      "y": -74
+    },
+    {
+      "id": "lg015",
+      "x": 507,
+      "y": -74
+    },
+    {
+      "id": "lg016",
+      "x": 533,
+      "y": -74
+    },
+    {
+      "id": "lg017",
+      "x": 1010,
+      "y": -72
+    },
+    {
+      "id": "lg018",
+      "x": 1056,
+      "y": -72
+    },
+    {
+      "id": "lg019",
+      "x": 1102,
+      "y": -72
+    },
+    {
+      "id": "lg020",
+      "x": 1148,
+      "y": -72
+    },
+    {
+      "id": "lg021",
+      "x": 1194,
+      "y": -72
+    },
+    {
+      "id": "lg022",
+      "x": 1240,
+      "y": -72
+    },
+    {
+      "id": "lg023",
+      "x": 1286,
+      "y": -72
+    },
+    {
+      "id": "lg024",
+      "x": 1560,
+      "y": 110
+    },
+    {
+      "id": "lg025",
+      "x": 1620,
+      "y": 156
+    },
+    {
+      "id": "lg026",
+      "x": 1680,
+      "y": 110
+    },
+    {
+      "id": "lg027",
+      "x": 1740,
+      "y": 156
+    },
+    {
+      "id": "lg028",
+      "x": 1800,
+      "y": 110
+    },
+    {
+      "id": "lg029",
+      "x": 1990,
+      "y": -18
+    },
+    {
+      "id": "lg030",
+      "x": 2036,
+      "y": -18
+    },
+    {
+      "id": "lg031",
+      "x": 2082,
+      "y": -18
+    },
+    {
+      "id": "lg032",
+      "x": 2128,
+      "y": -18
+    },
+    {
+      "id": "lg033",
+      "x": 2174,
+      "y": -18
+    },
+    {
+      "id": "lg034",
+      "x": 2220,
+      "y": -18
+    },
+    {
+      "id": "lg035",
+      "x": 2266,
+      "y": -18
+    },
+    {
+      "id": "lg036",
+      "x": 2312,
+      "y": -18
+    },
+    {
+      "id": "lg037",
+      "x": 2338,
+      "y": -61.84032966784156
+    },
+    {
+      "id": "lg038",
+      "x": 2360,
+      "y": -71
+    },
+    {
+      "id": "lg039",
+      "x": 2382,
+      "y": -61.84032966784156
+    }
+  ],
+  "health": [],
+  "checkpoints": [],
+  "hazards": [],
+  "enemies": [
+    {
+      "id": "lab_fb",
+      "type": "frostbot",
+      "x": 210,
+      "y": 0,
+      "range": 90,
+      "speed": 55
+    },
+    {
+      "id": "lab_sh",
+      "type": "snowhopper",
+      "x": 2080,
+      "y": 0,
+      "range": 70,
+      "hopHeight": 46,
+      "hopPeriod": 1.6
+    },
+    {
+      "id": "lab_ab",
+      "type": "aquabot",
+      "x": 1700,
+      "y": 205,
+      "range": 90,
+      "speed": 70,
+      "axis": "x"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "h_lab",
+      "type": "hint",
+      "x": 20,
+      "y": -80,
+      "w": 140,
+      "h": 80,
+      "text": "Lab: hold right to run, Down to slide, jump to dive. Ride the half-pipe, swim out of the pool, then loop."
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_lab",
+      "x": 330,
+      "y": -22,
+      "text": "Lab"
+    }
+  ],
+  "decor": [
+    {
+      "id": "ldeco1",
+      "kind": "signpost",
+      "x": 120,
+      "y": 0
+    },
+    {
+      "id": "ldeco2",
+      "kind": "snow_tuft",
+      "x": 300,
+      "y": 0
+    },
+    {
+      "id": "ldeco3",
+      "kind": "crystal_cluster",
+      "x": 1600,
+      "y": 240,
+      "scale": 1.2
+    },
+    {
+      "id": "ldeco4",
+      "kind": "snow_tuft",
+      "x": 2100,
+      "y": 0
+    }
+  ],
+  "routes": [
+    {
+      "id": "lab",
+      "label": "Lab",
+      "colour": "#72C9ED"
+    }
+  ],
+  "zones": [
+    {
+      "x": 0,
+      "label": "Lab"
+    }
+  ],
+  "parallax": {
+    "palette": "lab",
+    "sunsetX0": 1000000,
+    "sunsetX1": 1000001
+  },
+  "notes": "Developer-only physics playground. Not part of the Frostfall Coast campaign."
+}
