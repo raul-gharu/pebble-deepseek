@@ -1,6 +1,34 @@
-# Building and Private Hosting
+# Building and Hosting
 
-Pebble the Penguin builds to a self-contained static site in `dist/`. There is no backend, no server-side code, no API keys, no environment variables, no analytics or telemetry, and no service worker or PWA manifest. Nothing is deployed by this repository, and no deployment has been performed as part of development.
+Pebble the Penguin builds to a self-contained static site in `dist/`. There is no backend, no
+server-side code, no API keys, no environment variables, no analytics or telemetry, and no service
+worker or PWA manifest.
+
+## Live site (GitHub Pages)
+
+The game is published at **https://raul-gharu.github.io/pebble-deepseek/** from the public
+repository `raul-gharu/pebble-deepseek`. `.github/workflows/deploy.yml` deploys it:
+
+- **Trigger:** every push to `main`, plus manual runs (`workflow_dispatch`, or
+  `gh workflow run deploy.yml -R raul-gharu/pebble-deepseek --ref main`).
+- **Build job:** Node 20, `npm ci`, `npm run check`, `npm run build`, then uploads `dist/` as the
+  Pages artefact.
+- **Deploy job:** `actions/deploy-pages@v4` into the `github-pages` environment. The job summary
+  prints the page URL.
+- **Repository setting required once:** Settings → Pages → Build and deployment → Source must be
+  **GitHub Actions**. The workflow cannot create the Pages site itself (`GITHUB_TOKEN` gets
+  “Resource not accessible by integration” from the create-Pages endpoint), so if Pages is ever
+  switched off, turn it back on there and re-run the workflow.
+- **Sub-path hosting:** the site is served from `/pebble-deepseek/`. Vite's `base: './'` and the
+  asset loader's `./assets/` handling make this work with the same build used at a domain root.
+- **Caching:** Pages serves `index.html` with revalidation and hashed bundles under `assets/`;
+  art and audio under `assets/` are not content-hashed, so hard-refresh once if regenerated files
+  look stale.
+- **Custom domain:** add it under Settings → Pages; no code change is needed because all paths are
+  relative.
+- **What is made public:** everything in the repository (source, docs, `evidence/` screenshots,
+  generated assets) and the Pages site itself. No secrets exist in the repository, and the game
+  stores progress only in each visitor's `localStorage`.
 
 ## Build
 
@@ -43,9 +71,9 @@ The game is private by design:
 - Because saves are scoped to the browser origin, moving the game to a different hostname/port/path scheme means players start fresh unless the origin stays the same. Serving at `https://host/pebble/` keeps saves separate from other apps on the same host only by key name, not by security.
 - Clearing site data resets progress and settings.
 
-## Private hosting
+## Private or self-hosted copies
 
-The brief asks for a playable build hosted privately, with access control at the hosting layer rather than in the app. Any of these achieve that; the game needs no changes:
+The original brief asked for a playable build that could be hosted privately, with access control at the hosting layer rather than in the app. The same build can still be hosted that way; any of these achieve it with no game changes:
 
 1. **Authenticated reverse proxy** in front of a static directory. Example nginx location (basic auth over TLS):
 
@@ -83,7 +111,7 @@ If access control is provided by a third-party proxy (for example an SSO gateway
 3. Put the hosting-layer access control in front of the root and all assets; test in a private/incognito window that an unauthenticated request is refused for `index.html`, the JS bundle and `public/assets/...` paths.
 4. Open the site over HTTPS, play through the title, first-run intro and first section, and confirm there are no console errors and that audio starts after the first key press or tap (browsers block audio until a user gesture).
 5. Confirm saves persist after a reload and "Continue" appears on the title screen.
-6. Only deploy with the project owner's explicit authorisation. Nothing in this repository pushes to a remote or deploys automatically: the GitHub repository bound to this workspace is private and no CI workflow or hosting configuration is included.
+6. Only deploy with the project owner's explicit authorisation. The `main` branch pushes to the public GitHub Pages site described above; deploy builds from other branches or to other hosts only when intended.
 
 ## Troubleshooting
 

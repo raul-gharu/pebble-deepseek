@@ -1,6 +1,6 @@
 # Pebble the Penguin — Frostfall Coast
 
-An original 2D momentum platformer for the browser. Play Pebble, an athletic penguin in a red scarf, across one complete level — **Frostfall Coast** — with three connected routes (Frostfall Express, Glacier Heights, Sapphire Depths), a harbour chase, and a five-hit boss fight against Captain Blubber. Built with Phaser 4 for rendering, scenes, input and audio integration; the player physics and curved-terrain solver are written independently in TypeScript.
+An original 2D momentum platformer for the browser. **Play it now at [raul-gharu.github.io/pebble-deepseek](https://raul-gharu.github.io/pebble-deepseek/)** (hosted on GitHub Pages; the repository is public). Play Pebble, an athletic penguin in a red scarf, across one complete level — **Frostfall Coast** — with three connected routes (Frostfall Express, Glacier Heights, Sapphire Depths), a harbour chase, and a five-hit boss fight against Captain Blubber. Built with Phaser 4 for rendering, scenes, input and audio integration; the player physics and curved-terrain solver are written independently in TypeScript.
 
 Everything you see and hear is original and generated from code in this repository: pixel art (`scripts/generate-assets.py`), music and sound effects (`scripts/generate-audio.py`), the level (`src/levels/frostfall-coast/build.ts` → `level.json`), dialogue and UI. No third-party art, audio, fonts or level data are used.
 
@@ -20,7 +20,7 @@ npm run check          # typecheck + lint + unit/integration tests + level valid
 npm run test:e2e       # Playwright browser tests (builds dist/ and serves it on :4173)
 ```
 
-The production build in `dist/` is a self-contained static site. Serve it over HTTP(S) — do not open `dist/index.html` from the file system. See [docs/deployment.md](docs/deployment.md) for subpath builds and private hosting.
+The production build in `dist/` is a self-contained static site. Serve it over HTTP(S) — do not open `dist/index.html` from the file system. Pushing to `main` runs `.github/workflows/deploy.yml`, which runs `npm ci`, `npm run check` and `npm run build` on Node 20 and publishes `dist/` to GitHub Pages. See [docs/deployment.md](docs/deployment.md) for hosting details.
 
 ## How to play
 
