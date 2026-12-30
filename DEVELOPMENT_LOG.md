@@ -165,13 +165,38 @@ and `AGENTS.md` (working rules for contributors). This log refers to them by tho
   title was kept because the design document names the game.
 - **Asset licence.** The generated assets are original to this project; no licence file has been
   chosen yet (see `ASSET_LICENSES.md`).
-- **Repository state.** Nothing was committed, pushed or deployed; the bound private repository
-  was not modified. Deployment steps are documented but not performed.
+- **Repository state at development time.** Nothing was committed, pushed or deployed during
+  development; the bound private repository was not modified. Publication happened separately on
+  2026-12-30 (see below).
 
-## Remaining steps (not done here)
+## Publication (2026-12-30)
+
+- The game was committed and pushed to a new repository, `raul-gharu/pebble-deepseek` (initial
+  commit `2b947dd`, branch `main`), at the user's request. A `.gitignore` entry keeps the local
+  `projects/` checkout out of the repository.
+- `.github/workflows/deploy.yml` was added: on every push to `main` (or manual dispatch) it runs
+  `npm ci`, `npm run check` and `npm run build` on Node 20 and deploys `dist/` with
+  `actions/deploy-pages@v4`.
+- The connected GitHub integration could push code and create the repository but could not change
+  visibility or create the Pages site (HTTP 403, “Resource not accessible by integration”). The
+  user made the repository public and enabled Pages (Source: GitHub Actions) in the repository
+  settings; the Pages REST API reports `build_type: workflow` at
+  `https://raul-gharu.github.io/pebble-deepseek/`.
+- Workflow run `52725812703` succeeded (build and deploy jobs green).
+- Live verification in headless Chromium against the public URL: `index.html` 200, JS bundle 200
+  (`application/javascript`), `favicon.png` 200; title screen loaded with `title` music; New Game ·
+  Standard started the game with `frostfall` music; holding ArrowRight moved Pebble from x = 60 to
+  x = 510 with 360 px/s, 2 pebbles collected; HUD rendered 3 hearts, 5 lives, Standard, 0:02.4
+  timer, 2 / 367 pebbles and score 200; 0 console errors, 0 failed requests, 0 responses ≥ 400.
+  Screenshot inspected and correct.
+- Earlier workflow runs (`52724662343`, `52724697343`, `52725393975`) failed at the Pages step for
+  the permission reason above; they are left in the run history.
+
+## Remaining steps
 
 1. Human playtest on desktop and a real phone to tune difficulty, camera and touch layout.
-2. Commit and push on a branch, then deploy `dist/` to a static host (see `docs/deployment.md`).
-3. Choose a licence for the generated assets and update `ASSET_LICENSES.md` and `README.md`.
-4. Optional: encode music to Ogg/MP3 to cut the ~22 MB of WAV, add Firefox/WebKit to Playwright
+2. Choose a licence for the generated assets and update `ASSET_LICENSES.md` and `README.md`.
+3. Optional: encode music to Ogg/MP3 to cut the ~22 MB of WAV, add Firefox/WebKit to Playwright
    once installed, and add visual regression or audio auditioning checks.
+4. Optional: add a CI job for the Playwright suite; the deploy workflow currently runs unit,
+   integration, lint, typecheck and level validation only.
